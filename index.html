@@ -12,7 +12,6 @@
       --ink-faded: #9a8d92;
       --maroon: #800020;
       --maroon-dark: #590016;
-      --gold-accent: #c59b27;
       --emerald-premium: #0f6b4e;
       --discount-green: #157347;
       --border-soft: #eadce0;
@@ -645,72 +644,36 @@
       font-weight: 800;
       cursor: pointer;
       line-height: 1;
+      z-index: 2;
     }
 
-    /* রাস্তার সাইন/বিলবোর্ডের মতো হালকা ও কালারফুল SVG অ্যানিমেশন */
-    .signboard-graphic-box {
+    /* বর্ডার, ফ্রেম ও বাড়তি প্যাডিং ছাড়া লোকেশন ছবি */
+    .loc-photo-clean {
       width: 100%;
-      background: linear-gradient(180deg, #fff9fa 0%, #fffdf8 100%);
-      border: 1.5px solid #e6cfd5;
-      border-radius: 12px;
-      padding: 6px 6px 2px;
-      margin-bottom: 10px;
-      overflow: hidden;
+      height: auto;
+      display: block;
+      margin: 0 0 12px;
+      padding: 0;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+      border-radius: 0;
     }
 
-    @keyframes riderGlide {
-      0%, 100% { transform: translateX(0px); }
-      50%      { transform: translateX(42px); }
-    }
-
-    @keyframes pinPulseBeacon {
-      0% {
-        transform: translateY(0px) scale(1);
-        opacity: 0.9;
-      }
-      50% {
-        transform: translateY(-4px) scale(1.06);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(0px) scale(1);
-        opacity: 0.9;
-      }
-    }
-
-    @keyframes beaconRing {
-      0% {
-        transform: scale(0.6);
-        opacity: 0.85;
-      }
-      100% {
-        transform: scale(1.75);
-        opacity: 0;
-      }
-    }
-
-    .sign-bike-rider {
-      animation: riderGlide 4.8s ease-in-out infinite;
-    }
-
-    .sign-pin-mark {
-      animation: pinPulseBeacon 1.5s ease-in-out infinite;
-      transform-box: fill-box;
-      transform-origin: center bottom;
-    }
-
-    .sign-pin-ring {
-      animation: beaconRing 1.5s ease-out infinite;
-      transform-box: fill-box;
-      transform-origin: center;
-    }
-
-    .loc-prompt-text {
-      font-size: 0.96rem;
+    .loc-main-msg {
+      font-size: 0.98rem;
       font-weight: 800;
       color: var(--ink-main);
-      margin: 6px 0 10px;
-      line-height: 1.55;
+      margin: 0 0 6px;
+      line-height: 1.5;
+    }
+
+    .loc-sub-note {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+      line-height: 1.48;
     }
 
     .loc-status-note {
@@ -746,6 +709,11 @@
       font-weight: 900;
       cursor: pointer;
       box-shadow: 0 3px 10px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-loc-send:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .btn-no-loc-send {
@@ -911,60 +879,19 @@
     <div class="exit-card">
       <button type="button" class="loc-close-btn" onclick="closeLocationOrderModal()" aria-label="বন্ধ করুন">✕</button>
 
-      <!-- রাস্তার সাইন/বিলবোর্ডের মতো হালকা ও কালারফুল SVG অ্যানিমেশন -->
-      <div class="signboard-graphic-box" aria-hidden="true">
-        <svg viewBox="0 0 360 88" width="100%" height="80">
-          <!-- রাস্তা -->
-          <rect x="14" y="64" width="332" height="14" rx="7" fill="#f4ecef" stroke="#dfc7ce" stroke-width="1.2" />
-          <line x1="22" y1="71" x2="338" y2="71" stroke="#c59b27" stroke-width="2" stroke-dasharray="8 7" />
+      <img
+        src="images/location.jpg"
+        alt="লোকেশন ডেলিভারি"
+        class="loc-photo-clean"
+        onerror="this.style.display='none'"
+      />
 
-          <!-- বামে শোরুম/দোকান -->
-          <g transform="translate(18, 16)">
-            <rect x="2" y="18" width="44" height="32" rx="3" fill="#fff3f6" stroke="#800020" stroke-width="2" />
-            <path d="M0 18 L7 6 L41 6 L48 18 Z" fill="#800020" />
-            <rect x="4" y="18" width="11" height="6" fill="#c59b27" />
-            <rect x="15" y="18" width="11" height="6" fill="#fff3f6" />
-            <rect x="26" y="18" width="11" height="6" fill="#c59b27" />
-            <rect x="37" y="18" width="9" height="6" fill="#fff3f6" />
-            <rect x="18" y="31" width="12" height="19" rx="1.5" fill="#f6d2da" stroke="#800020" stroke-width="1.6" />
-          </g>
+      <p id="locPromptTitle" class="loc-main-msg">
+        আপনার পছন্দের অর্ডার আপনার ঠিকানায় পৌঁছে দেওয়ার জন্য লোকেশনের অনুমতি দিন।
+      </p>
 
-          <!-- মাঝখানে রাস্তায় এগিয়ে যাওয়া বাইক রাইডার -->
-          <g class="sign-bike-rider">
-            <g transform="translate(104, 30)">
-              <!-- চাকা -->
-              <circle cx="8" cy="31" r="6.5" fill="#ffffff" stroke="#1f161a" stroke-width="2.2" />
-              <circle cx="34" cy="31" r="6.5" fill="#ffffff" stroke="#1f161a" stroke-width="2.2" />
-              <!-- বাইক ফ্রেম -->
-              <path d="M8 31 L19 21 L32 21 L34 31" fill="none" stroke="#800020" stroke-width="2.2" stroke-linejoin="round" />
-              <!-- ডেলিভারি ব্যাগ -->
-              <rect x="11" y="12" width="13" height="9" rx="2" fill="#157347" stroke="#0f6b4e" stroke-width="1.4" />
-              <!-- বাইক রাইডার -->
-              <circle cx="29" cy="7" r="4" fill="#c59b27" stroke="#590016" stroke-width="1.4" />
-              <path d="M25 21 L28 12 L34 19" fill="none" stroke="#800020" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-            </g>
-          </g>
-
-          <!-- ডানে বাড়ির সামনে গ্রাহকের ওপরে বিপ-বিপ/নড়াচড়া করা লোকেশন মার্ক -->
-          <g transform="translate(278, 12)">
-            <!-- ছোট বাড়ি -->
-            <rect x="2" y="28" width="24" height="24" rx="2" fill="#fff9ed" stroke="#800020" stroke-width="1.8" />
-            <path d="M0 28 L14 17 L28 28 Z" fill="#c59b27" stroke="#800020" stroke-width="1.5" />
-            <!-- দাঁড়ানো গ্রাহক -->
-            <circle cx="39" cy="34" r="4" fill="#1f161a" />
-            <path d="M33 52 C33 44, 45 44, 45 52" fill="none" stroke="#800020" stroke-width="2.2" stroke-linecap="round" />
-            <!-- লোকেশন মার্ক + পালস রিং -->
-            <g class="sign-pin-mark">
-              <circle cx="39" cy="11" r="9" fill="none" stroke="#157347" stroke-width="1.8" class="sign-pin-ring" />
-              <path d="M39 2 C34.5 2 31 5.5 31 10 C31 15.8 39 23.5 39 23.5 C39 23.5 47 15.8 47 10 C47 5.5 43.5 2 39 2 Z" fill="#800020" />
-              <circle cx="39" cy="10" r="3.1" fill="#ffffff" />
-            </g>
-          </g>
-        </svg>
-      </div>
-
-      <p id="locPromptTitle" class="loc-prompt-text">
-        আপনার পছন্দের প্রোডাক্ট বাড়িতে পৌঁছে দেওয়ার জন্য এই অপশনটাতে ক্লিক করুন। (প্রথম বোতামে চাপ দিলে স্ক্রিনে লোকেশন শেয়ার করার যে মেসেজ বা ৩টি অপশন খুলবে, সেখান থেকে প্রথম অপশনটিতে হাত দিন।)
+      <p class="loc-sub-note">
+        (নিচের বোতামে চাপ দিয়ে, স্ক্রিনে আসা 'Allow this time' বা 'Allow while visiting this site'-এ ক্লিক করুন)
       </p>
 
       <div id="locStatusNote" class="loc-status-note"></div>
@@ -1001,6 +928,7 @@
       whatsappNumber: "919398452384",
       imageFolder: "images",
       logoFile: "images/b.png",
+      locationImageFile: "images/location.jpg",
       // Google Sheet Publish to web (.csv) লিংকটি এখানে বসাবেন
       googleSheetCsvUrl: ""
     };
@@ -1646,6 +1574,11 @@
     function openLocationOrderModal() {
       if (selectedMap.size === 0) return;
       resetLocationModalState();
+      const locImg = document.querySelector(".loc-photo-clean");
+      if (locImg) {
+        locImg.style.display = "block";
+        locImg.src = CONFIG.locationImageFile;
+      }
       document.getElementById("locationOrderModal").classList.add("open");
     }
 
